@@ -1,0 +1,125 @@
+name: Build & Release AURA Desktop (Windows, macOS, Linux)
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Ensure WiX Toolset is on PATH for Windows .exe/.msi installer
+        shell: pwsh
+        run: |
+          if ($env:WIX) {
+            "$($env:WIX)bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          }
+          if (-not (Get-Command candle.exe -ErrorAction SilentlyContinue)) {
+            choco install wixtoolset -y --no-progress
+            "C:\Program Files (x86)\WiX Toolset v3.11\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+            "C:\Program Files (x86)\WiX Toolset v3.14\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          }
+
+      - name: Build Windows Setup Installer (.exe & .msi) and Portable JAR
+        run: ./gradlew :desktop:packageExe :desktop:packageMsi :desktop:packageUberJarForCurrentOS --no-daemon
+
+      - name: Stage Windows release files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release-win | Out-Null
+          Get-ChildItem desktop\build\compose\binaries\main\exe\*.exe | Copy-Item -Destination "release-win\AURA-Winamp-Ultra-Windows-Setup.exe"
+          Get-ChildItem desktop\build\compose\binaries\main\msi\*.msi | Copy-Item -Destination "release-win\AURA-Winamp-Ultra-Windows-Installer.msi"
+          Get-ChildItem desktop\build\compose\jars\*.jar | Copy-Item -Destination "release-win\AURA-Winamp-Ultra-Windows-Portable.jar"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aura-desktop-windows
+          path: release-win/*
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+
+      - name: Build macOS Installer (.dmg) and Portable JAR
+        run: ./gradlew :desktop:packageDmg :desktop:packageUberJarForCurrentOS --no-daemon
+
+      - name: Stage macOS release files
+        run: |
+          mkdir -p release-mac
+          cp desktop/build/compose/binaries/main/dmg/*.dmg release-mac/AURA-Winamp-Ultra-macOS.dmg
+          cp desktop/build/compose/jars/*.jar release-mac/AURA-Winamp-Ultra-macOS-Portable.jar
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aura-desktop-macos
+          path: release-mac/*
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+
+      - name: Build Linux Package (.deb) and Portable JAR
+        run: ./gradlew :desktop:packageDeb :desktop:packageUberJarForCurrentOS --no-daemon
+
+      - name: Stage Linux release files
+        run: |
+          mkdir -p release-linux
+          cp desktop/build/compose/binaries/main/deb/*.deb release-linux/AURA-Winamp-Ultra-Linux-amd64.deb
+          cp desktop/build/compose/jars/*.jar release-linux/AURA-Winamp-Ultra-Linux-Portable.jar
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aura-desktop-linux
+          path: release-linux/*
+
+  publish-desktop-release:
+    needs: [ build-windows, build-macos, build-linux ]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: all-desktop-assets
+
+      - name: Attach Windows, macOS & Linux Installers to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          FILES=$(find all-desktop-assets -type f)
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" $FILES --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" $FILES \
+              --title "AURA ${GITHUB_REF_NAME} — Android + Desktop Winamp Ultra (Win / Mac / Linux)" \
+              --notes-file RELEASE_NOTES.md \
+              --latest
+          fi

@@ -1,7 +1,8 @@
-# Gradle & Android build outputs
+# Gradle & Android / Desktop build outputs
 .gradle/
 build/
 app/build/
+desktop/build/
 captures/
 .externalNativeBuild/
 .cxx/
@@ -15,7 +16,7 @@ local.properties
 .DS_Store
 Thumbs.db
 
-# Compiled APKs & Keystores (APKs are distributed via GitHub Releases)
+# Compiled binaries & installers (distributed via GitHub Releases)
 *.apk
 *.aab
 *.ap_
@@ -23,3 +24,9 @@ Thumbs.db
 *.jks
 *.keystore
 *.idsig
+*.exe
+*.msi
+*.dmg
+*.deb
+*.zip
+AURA-Winamp*.jar

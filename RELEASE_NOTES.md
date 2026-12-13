@@ -1,17 +1,25 @@
-## AURA v2.0.0-Ultra — Aurora Glass OLED Hi-Fi Player
+## AURA v2.1.0 — Multiplataforma (Android + Escritorio Winamp Ultra para Windows, macOS y Linux)
 
-Descarga **`AURA-Player-v2.0-Ultra.apk`** directamente abajo e instálalo en cualquier Android 8.0 – 15 (API 26–35).
+Descarga el instalador para tu sistema directamente abajo:
 
-### Destacados de esta versión
+| Plataforma | Archivo listo para descargar |
+| :--- | :--- |
+| **Windows (Instalador Setup)** | `AURA-Winamp-Ultra-Windows-Setup.exe` / `AURA-Winamp-Ultra-Windows-Installer.msi` |
+| **macOS (Apple Silicon / Intel)** | `AURA-Winamp-Ultra-macOS.dmg` |
+| **Linux (Debian / Ubuntu)** | `AURA-Winamp-Ultra-Linux-amd64.deb` |
+| **Android (8.0 – 15)** | `AURA-Player-v2.0-Ultra.apk` |
 
-- **Estética Aurora Glass OLED (`#000000`)**: paleta de colores dinámica extraída automáticamente de cada carátula, superficies *glassmorphism*, mini-player flotante y barra de progreso en forma de onda interactiva (**Waveform Seekbar**).
-- **Reproducción con móvil bloqueado (`MediaSessionService` + `WAKE_MODE_NETWORK`)**: controles completos (Play/Pause, Siguiente/Anterior, carátula y barra de progreso) en pantalla de bloqueo, auriculares Bluetooth y coche, tanto para archivos locales como Radio Online.
-- **Audio Pro Studio (Hardware DSP)**:
-  - Ecualizador Multibanda por hardware con curva interactiva + 7 presets y **Auto-EQ automático por dispositivo** (Bluetooth, Auriculares con cable y Altavoz).
-  - **Reverb de Estudio (`PresetReverb`)** + botón 1-toque **"Slowed + Reverb en vivo"**.
-  - **Crossfade Dual-Player real (0–12 s)**, **Balance Estéreo L/R**, **Modo Mono**, **Normalización Inteligente + Limitador (`DynamicsProcessing`)**, **Bass Boost**, **Virtualizer 3D**, **Loudness Enhancer**, **Salto de Silencios** y **Velocidad/Pitch** independientes.
-- **Inmersión y Control**:
-  - **Visualizador FFT Real** (3 estilos: *Halo Aurora*, *Barras Neón* y *Onda Líquida*).
-  - **Modo Conducción OLED (*Drive Mode*)**, gestos en portada (deslizar para cambiar pista, doble toque `-10s/+10s`), **Agitar para saltar (*Shake to Skip*)** y **Widget de Escritorio Android (`AURA OLED Player`)**.
-- **Biblioteca Pro & Centro Ultra**:
-  - **AURA Wrapped** (estadísticas 100 % privadas locales), **Radio Online & Streams por URL (MP3/AAC/OGG/HLS)**, **Editor de Metadatos/Carátula/Letras `.lrc`**, **Recortador de Tono WAV A-B**, **Marcadores (*Bookmarks*)**, **Importar Carpeta Completa**, **Lista Negra de Carpetas**, **Detector de Duplicados**, **Exportar/Importar `.M3U8`**, **Backup/Restauración `.JSON`** y **4 pistas Studio Demo WAV** incluidas para probar todo al instante.
+---
+
+### Novedades de AURA Winamp Ultra Desktop (`v2.1.0`)
+
+- **Estética Winamp 2.91 Classic + 4 Skins instantáneos**: *Winamp 2.91 Classic*, *Aurora Glass OLED*, *Hi-Fi Amber VFD* y *Stealth Studio*.
+- **Motor DSP flotante en tiempo real (100 % nativo en Windows, macOS y Linux)**:
+  - **Ecualizador paramétrico de 10 bandas** (`31 Hz`–`16 kHz`) + **Preamp (`±12 dB`)** con curva spline interactiva y 8 presets clásicos de Winamp.
+  - **Reverb de Estudio Schroeder/Freeverb** + botón 1-clic **`✦ SLOWED+REVERB`**.
+  - **Bass Boost**, **3D Stereo Widener (Mid/Side)**, **Normalizador Inteligente**, **Balance L/R**, **Modo Mono**, **Skip Silence**, **Velocidad (`0.5x–2.0x`)**, **Pitch (`0.7x–1.5x`)**, **Crossfade Dual-Stream (`0–12 s`)** y **Efecto Tape-Stop (frenado de vinilo)**.
+- **Visualizador Real FFT a 60 FPS (5 modos)**: **Winamp LED**, **Osciloscopio CRT**, **Milkdrop Vortex** (también a pantalla completa con `M`), **Aurora Halo** y **VU Analógico Doble**.
+- **Experiencia clásica + funciones Ultra**:
+  - **Atajos originales de Winamp**: `Z` `X` `C` `V` `B`, `Espacio`, `J` (**Jump to File** instantáneo), `M` (Milkdrop), `S`, `R`, `↑/↓`, `←/→`.
+  - **Modo WindowShade** (barra compacta flotante) + **Always-on-Top (`Pin`)** + **Arrastrar y Soltar (Drag & Drop)** de archivos y carpetas **MP3, FLAC, WAV, OGG**.
+  - **Letras sincronizadas `.lrc` clicables**, **Radio Online (SomaFM + URLs personalizadas)**, **Editor real de etiquetas ID3/FLAC/OGG en disco**, **Recortador WAV A-B**, **Marcadores**, **Detector de Duplicados**, **AURA Wrapped**, **Sleep Timer**, **M3U8** y **Backup/Restauración JSON**.
