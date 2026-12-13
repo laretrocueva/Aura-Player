@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Glowing outer ring -->
+    <path
+        android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z"
+        android:strokeWidth="3.5"
+        android:strokeColor="#66FFFFFF"
+        android:fillColor="#18FFFFFF" />
+    <!-- Modern Aurora Wave Bars -->
+    <path
+        android:pathData="M37,48 L37,60 M45,40 L45,68 M54,34 L54,74 M63,41 L63,67 M71,49 L71,59"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="74"
+                android:endY="74"
+                android:startX="34"
+                android:startY="34"
+                android:type="linear">
+                <item android:color="#FF00F0FF" android:offset="0.0" />
+                <item android:color="#FFA855F7" android:offset="0.5" />
+                <item android:color="#FFFF4D9D" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
