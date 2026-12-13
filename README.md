@@ -4,13 +4,13 @@
 
 **Reproductor nativo de audio Hi-Fi para Android más moderno, fluido y funcional que Spotify — 100 % privado, sin anuncios y sin suscripciones.**
 
-[![Android](https://img.shields.io/badge/Android-8.0%20--%2015%20(API%2026--35)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/laretrocueva/AURA-Player/releases)
+[![Android](https://img.shields.io/badge/Android-8.0%20--%2015%20(API%2026--35)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/laretrocueva/Aura-Player/releases)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![Media3](https://img.shields.io/badge/Media3-ExoPlayer%20%2B%20HLS-00E5FF?style=for-the-badge)](https://developer.android.com/media/media3)
 [![License: MIT](https://img.shields.io/badge/License-MIT-FF3D9A?style=for-the-badge)](LICENSE)
 
-[**Descargar APK (v2.0.0-Ultra)**](https://github.com/laretrocueva/AURA-Player/releases/latest)
+[**Descargar APK (v2.0.0-Ultra)**](https://github.com/laretrocueva/Aura-Player/releases/latest)
 
 </div>
 
@@ -63,7 +63,7 @@
 
 ## Instalación
 
-1. Descarga **`AURA-Player-v2.0-Ultra.apk`** desde la sección [**Releases**](https://github.com/laretrocueva/AURA-Player/releases/latest).
+1. Descarga **`AURA-Player-v2.0-Ultra.apk`** desde la sección [**Releases**](https://github.com/laretrocueva/Aura-Player/releases/latest).
 2. Instálalo en tu teléfono Android (Android 8.0 Oreo hasta Android 15).
 3. Concede permiso de **Audio** y **Notificaciones** para escanear tu biblioteca y activar los controles en pantalla de bloqueo.
 4. *(Opcional)* Activa **FFT Real** desde la pestaña *Ultra* o tocando *ACTIVAR FFT* en el espectro, y añade el widget **AURA OLED Player** en tu pantalla de inicio.
@@ -73,7 +73,7 @@
 Requisitos: **JDK 17** y **Android SDK (API 35)**.
 
 ```bash
-git clone https://github.com/laretrocueva/AURA-Player.git
+git clone https://github.com/laretrocueva/Aura-Player.git
 cd AURA-Player
 ./gradlew assembleDebug
 ```

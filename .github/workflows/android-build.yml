@@ -1,4 +1,4 @@
-name: Build AURA Android APK
+name: Build & Release AURA Android APK
 
 on:
   push:
@@ -7,6 +7,9 @@ on:
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -31,7 +34,7 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Rename APK artifact
+      - name: Prepare release APK file
         run: cp app/build/outputs/apk/debug/app-debug.apk AURA-Player-v2.0-Ultra.apk
 
       - name: Upload APK artifact
@@ -39,3 +42,17 @@ jobs:
         with:
           name: AURA-Player-APK
           path: AURA-Player-v2.0-Ultra.apk
+
+      - name: Publish GitHub Release with APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" AURA-Player-v2.0-Ultra.apk --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" AURA-Player-v2.0-Ultra.apk \
+              --title "AURA ${GITHUB_REF_NAME} — Aurora Glass OLED Hi-Fi Player" \
+              --notes-file RELEASE_NOTES.md \
+              --latest
+          fi
