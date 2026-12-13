@@ -65,23 +65,23 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aura.desktop.audio.StudioDspChain
-import com.aura.desktop.model.ClassicWinampPresets
+import com.aura.desktop.model.ClassicAuraPresets
 import com.aura.desktop.model.RepeatMode
 import com.aura.desktop.model.ReverbPreset
-import com.aura.desktop.model.Winamp10BandLabels
-import com.aura.desktop.model.WinampSkinColors
+import com.aura.desktop.model.Aura10BandLabels
+import com.aura.desktop.model.AuraSkinColors
 import com.aura.desktop.model.formatTime
 import com.aura.desktop.state.DesktopUiState
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
- * Iconic Winamp Titlebar with metallic ribs, Skin button, Always-on-Top pin, WindowShade toggle, Minimize & Close.
+ * Iconic Aura Player Titlebar with metallic ribs, Skin button, Always-on-Top pin, WindowShade toggle, Minimize & Close.
  */
 @Composable
-fun WinampTitleBar(
+fun AuraTitleBar(
     state: DesktopUiState,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onCycleSkin: () -> Unit,
     onToggleAlwaysOnTop: () -> Unit,
     onToggleWindowShade: () -> Unit,
@@ -111,7 +111,7 @@ fun WinampTitleBar(
                     .background(if (state.isPlaying) skin.accentPrimary else skin.accentSecondary)
             )
             Text(
-                text = "AURA WINAMP ULTRA v2.1",
+                text = "AURA PLAYER ULTIMATE v2.2",
                 fontFamily = FontFamily.Monospace,
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 11.sp,
@@ -127,7 +127,7 @@ fun WinampTitleBar(
             )
         }
 
-        // Classic Winamp titlebar metallic grooves
+        // Classic Aura Player titlebar metallic grooves
         Box(
             modifier = Modifier
                 .weight(1f)
@@ -173,13 +173,13 @@ private fun TitleIconButton(icon: ImageVector, tint: Color, onClick: () -> Unit)
 }
 
 /**
- * Compact Winamp WindowShade Mini-Bar Mode (double-click or click collapse icon!).
+ * Compact Aura Player WindowShade Mini-Bar Mode (double-click or click collapse icon!).
  */
 @Composable
-fun WinampWindowShadeBar(
+fun AuraWindowShadeBar(
     state: DesktopUiState,
     dsp: StudioDspChain,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onPrev: () -> Unit,
     onPlayPause: () -> Unit,
     onStop: () -> Unit,
@@ -196,7 +196,7 @@ fun WinampWindowShadeBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        WinampLiveVisualizer(
+        AuraLiveVisualizer(
             dsp = dsp,
             mode = state.visualizerMode,
             skin = skin,
@@ -211,8 +211,8 @@ fun WinampWindowShadeBar(
             fontSize = 13.sp,
             color = skin.ledText
         )
-        WinampMarqueeBanner(
-            text = track?.displayTitle ?: "AURA Winamp Ultra — Arrastra tus MP3/FLAC aquí",
+        AuraMarqueeBanner(
+            text = track?.displayTitle ?: "AURA PLAYER ULTIMATE — Arrastra tus MP3/FLAC aquí",
             skin = skin,
             modifier = Modifier.weight(1f)
         )
@@ -226,16 +226,16 @@ fun WinampWindowShadeBar(
 }
 
 /**
- * Iconic Main Winamp Deck: LED Clock + Live Spectrum + Scrolling Marquee + Volume/Balance + Waveform Seekbar + Transport Bar!
+ * Iconic Main Aura Player Deck: LED Clock + Live Spectrum + Scrolling Marquee + Volume/Balance + Waveform Seekbar + Transport Bar!
  */
 @Composable
-fun WinampMainDeck(
+fun AuraMainDeck(
     state: DesktopUiState,
     dsp: StudioDspChain,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onToggleTimeMode: () -> Unit,
     onCycleVisualizer: () -> Unit,
-    onOpenMilkdrop: () -> Unit,
+    onOpenVortex: () -> Unit,
     onSeekTo: (Long) -> Unit,
     onVolumeChange: (Float) -> Unit,
     onBalanceChange: (Float) -> Unit,
@@ -261,7 +261,7 @@ fun WinampMainDeck(
     val progress = if (track?.isStream == true) 1f else (state.positionMs.toFloat() / dur).coerceIn(0f, 1f)
     val isFav = track != null && track.id in state.favorites
 
-    WinampBevelBox(
+    AuraBevelBox(
         skin = skin,
         bgColor = skin.chassisBg,
         modifier = modifier.fillMaxWidth().padding(6.dp)
@@ -277,7 +277,7 @@ fun WinampMainDeck(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // LEFT LCD BAY (Clock + 60fps Live Visualizer)
-                WinampBevelBox(
+                AuraBevelBox(
                     skin = skin,
                     recessed = true,
                     modifier = Modifier.width(214.dp).height(94.dp)
@@ -322,8 +322,8 @@ fun WinampMainDeck(
                             )
                         }
 
-                        // Real 60fps FFT Spectrum / Oscilloscope / Milkdrop / VU Canvas
-                        WinampLiveVisualizer(
+                        // Real 60fps FFT Spectrum / Oscilloscope / Plasma Vortex / VU Canvas
+                        AuraLiveVisualizer(
                             dsp = dsp,
                             mode = state.visualizerMode,
                             skin = skin,
@@ -341,9 +341,9 @@ fun WinampMainDeck(
                 ) {
                     val idxPrefix = if (state.currentIndex >= 0) "${state.currentIndex + 1}. " else ""
                     val durSuffix = if (track != null && !track.isStream) " (${formatTime(track.durationMs)})" else " (LIVE)"
-                    WinampMarqueeBanner(
+                    AuraMarqueeBanner(
                         text = if (track != null) "$idxPrefix${track.displayTitle}$durSuffix"
-                        else "AURA Winamp Ultra — Arrastra tus MP3, FLAC, WAV u OGG",
+                        else "AURA PLAYER ULTIMATE — Arrastra tus MP3, FLAC, WAV u OGG",
                         skin = skin,
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -364,12 +364,12 @@ fun WinampMainDeck(
                             !state.dsp.monoDownmix
                         )
                         Spacer(Modifier.weight(1f))
-                        WinampSmallButton("EQ", skin, active = state.showEqRack, onClick = onToggleEqRack)
-                        WinampSmallButton("PL", skin, active = state.showPlaylistDeck, onClick = onTogglePlaylistDeck)
-                        WinampSmallButton("MILK", skin, active = state.showMilkdropModal, onClick = onOpenMilkdrop)
+                        AuraSmallButton("EQ", skin, active = state.showEqRack, onClick = onToggleEqRack)
+                        AuraSmallButton("PL", skin, active = state.showPlaylistDeck, onClick = onTogglePlaylistDeck)
+                        AuraSmallButton("VORTEX", skin, active = state.showVortexModal, onClick = onOpenVortex)
                     }
 
-                    // Classic Winamp Volume + Stereo Balance Sliders
+                    // Classic Aura Player Volume + Stereo Balance Sliders
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -387,7 +387,7 @@ fun WinampMainDeck(
                                 color = skin.textSecondary,
                                 modifier = Modifier.width(50.dp)
                             )
-                            WinampHorizontalSlider(
+                            AuraHorizontalSlider(
                                 value = state.dsp.volume,
                                 skin = skin,
                                 isCentered = false,
@@ -413,7 +413,7 @@ fun WinampMainDeck(
                                 color = skin.textSecondary,
                                 modifier = Modifier.width(38.dp)
                             )
-                            WinampHorizontalSlider(
+                            AuraHorizontalSlider(
                                 value = (state.dsp.stereoBalance + 1f) / 2f,
                                 skin = skin,
                                 isCentered = true,
@@ -428,10 +428,10 @@ fun WinampMainDeck(
                 }
             }
 
-            // Full-width Interactive Waveform + Winamp Position Seekbar
+            // Full-width Interactive Waveform + Aura Player Position Seekbar
             val abStart = state.abLoopStartMs?.let { (it.toFloat() / dur).coerceIn(0f, 1f) }
             val abEnd = state.abLoopEndMs?.let { (it.toFloat() / dur).coerceIn(0f, 1f) }
-            WinampWaveformSeekbar(
+            AuraWaveformSeekbar(
                 waveform = state.waveform,
                 progress = progress,
                 skin = skin,
@@ -440,7 +440,7 @@ fun WinampMainDeck(
                 onSeekFraction = { frac -> if (track?.isStream != true) onSeekTo((frac * dur).toLong()) }
             )
 
-            // Iconic Winamp Transport Controls Row (Z X C V B + Open + Shuffle/Repeat + Pro Actions)
+            // Iconic Aura Player Transport Controls Row (Z X C V B + Open + Shuffle/Repeat + Pro Actions)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -458,13 +458,13 @@ fun WinampMainDeck(
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-                    WinampSmallButton(
+                    AuraSmallButton(
                         text = if (state.shuffle) "SHUF ON" else "SHUFFLE",
                         skin = skin,
                         active = state.shuffle,
                         onClick = onToggleShuffle
                     )
-                    WinampSmallButton(
+                    AuraSmallButton(
                         text = when (state.repeatMode) {
                             RepeatMode.OFF -> "REP OFF"
                             RepeatMode.ALL -> "REP ALL"
@@ -474,7 +474,7 @@ fun WinampMainDeck(
                         active = state.repeatMode != RepeatMode.OFF,
                         onClick = onCycleRepeat
                     )
-                    WinampSmallButton(
+                    AuraSmallButton(
                         text = when {
                             state.abLoopEndMs != null -> "A↔B"
                             state.abLoopStartMs != null -> "A→?"
@@ -492,7 +492,7 @@ fun WinampMainDeck(
                         onClick = onToggleFavorite,
                         size = 26
                     )
-                    WinampSmallButton("J JUMP", skin, active = state.showJumpToFile, onClick = onOpenJumpToFile)
+                    AuraSmallButton("J JUMP", skin, active = state.showJumpToFile, onClick = onOpenJumpToFile)
                 }
             }
         }
@@ -500,8 +500,8 @@ fun WinampMainDeck(
 }
 
 @Composable
-private fun LcdMiniChip(value: String, unit: String, skin: WinampSkinColors, lit: Boolean) {
-    WinampBevelBox(
+private fun LcdMiniChip(value: String, unit: String, skin: AuraSkinColors, lit: Boolean) {
+    AuraBevelBox(
         skin = skin,
         recessed = true,
         corner = 2.dp,
@@ -534,7 +534,7 @@ private fun LcdMiniChip(value: String, unit: String, skin: WinampSkinColors, lit
 @Composable
 private fun TransportBevelButton(
     icon: ImageVector,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     active: Boolean,
     onClick: () -> Unit,
     size: Int = 30
@@ -562,12 +562,12 @@ private fun TransportBevelButton(
 }
 
 /**
- * Iconic Collapsible 10-Band Winamp Graphic Equalizer + Live Studio Mastering DSP Rack!
+ * Iconic Collapsible 10-Band Aura Player Graphic Equalizer + Live Studio Mastering DSP Rack!
  */
 @Composable
-fun WinampEqualizerAndDspRack(
+fun AuraEqualizerAndDspRack(
     state: DesktopUiState,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onToggleEq: () -> Unit,
     onSelectPreset: (String) -> Unit,
     onSetPreamp: (Float) -> Unit,
@@ -588,7 +588,7 @@ fun WinampEqualizerAndDspRack(
 ) {
     val dsp = state.dsp
 
-    WinampBevelBox(
+    AuraBevelBox(
         skin = skin,
         bgColor = skin.chassisBg,
         modifier = modifier.fillMaxWidth().padding(horizontal = 6.dp)
@@ -603,7 +603,7 @@ fun WinampEqualizerAndDspRack(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                WinampSmallButton(
+                AuraSmallButton(
                     text = if (dsp.eqEnabled) "EQ ON" else "EQ OFF",
                     skin = skin,
                     active = dsp.eqEnabled,
@@ -614,8 +614,8 @@ fun WinampEqualizerAndDspRack(
                     modifier = Modifier.weight(1f),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    items(ClassicWinampPresets) { preset ->
-                        WinampSmallButton(
+                    items(ClassicAuraPresets) { preset ->
+                        AuraSmallButton(
                             text = preset.name,
                             skin = skin,
                             active = dsp.activePreset == preset.name && dsp.eqEnabled,
@@ -624,7 +624,7 @@ fun WinampEqualizerAndDspRack(
                     }
                 }
 
-                WinampSmallButton(
+                AuraSmallButton(
                     text = "✦ SLOWED+REVERB",
                     skin = skin,
                     active = dsp.reverb != ReverbPreset.OFF && dsp.speed < 0.95f,
@@ -632,14 +632,14 @@ fun WinampEqualizerAndDspRack(
                 )
             }
 
-            // Live Frequency Response Spline + Preamp + 10 Vertical Classic Winamp EQ Sliders
+            // Live Frequency Response Spline + Preamp + 10 Vertical Classic Aura Player EQ Sliders
             Row(
                 modifier = Modifier.fillMaxWidth().height(126.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // Preamp Fader
-                WinampVerticalFader(
+                AuraVerticalFader(
                     label = "PRE",
                     dbValue = dsp.preampDb,
                     enabled = dsp.eqEnabled,
@@ -648,9 +648,9 @@ fun WinampEqualizerAndDspRack(
                     modifier = Modifier.width(34.dp).fillMaxHeight()
                 )
 
-                // Classic Winamp Spline Graph + 10 Bands
+                // Classic Aura Player Spline Graph + 10 Bands
                 Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                    WinampBevelBox(
+                    AuraBevelBox(
                         skin = skin,
                         recessed = true,
                         modifier = Modifier.fillMaxWidth().height(26.dp)
@@ -688,8 +688,8 @@ fun WinampEqualizerAndDspRack(
                         horizontalArrangement = Arrangement.SpaceEvenly
                     ) {
                         for (i in 0 until 10) {
-                            WinampVerticalFader(
-                                label = Winamp10BandLabels[i],
+                            AuraVerticalFader(
+                                label = Aura10BandLabels[i],
                                 dbValue = dsp.bandsDb.getOrElse(i) { 0f },
                                 enabled = dsp.eqEnabled,
                                 skin = skin,
@@ -702,7 +702,7 @@ fun WinampEqualizerAndDspRack(
             }
 
             // Studio Mastering DSP Strip: Reverb, Bass, 3D Widener, Crossfade, Speed/Pitch & Pro Toggles
-            WinampBevelBox(
+            AuraBevelBox(
                 skin = skin,
                 recessed = true,
                 bgColor = skin.panelBg,
@@ -721,7 +721,7 @@ fun WinampEqualizerAndDspRack(
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text("REVERB:", fontFamily = FontFamily.Monospace, fontSize = 9.sp, color = skin.textSecondary)
                             ReverbPreset.entries.forEach { rp ->
-                                WinampSmallButton(
+                                AuraSmallButton(
                                     text = rp.label,
                                     skin = skin,
                                     active = dsp.reverb == rp && rp != ReverbPreset.OFF,
@@ -730,10 +730,10 @@ fun WinampEqualizerAndDspRack(
                             }
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            WinampSmallButton("MONO", skin, dsp.monoDownmix, onToggleMono)
-                            WinampSmallButton("NORM", skin, dsp.smartNormalizer, onToggleNormalizer)
-                            WinampSmallButton("SKIP SIL", skin, dsp.skipSilence, onToggleSkipSilence)
-                            WinampSmallButton("TAPE-STOP", skin, dsp.tapeStopEffect, onToggleTapeStop)
+                            AuraSmallButton("MONO", skin, dsp.monoDownmix, onToggleMono)
+                            AuraSmallButton("NORM", skin, dsp.smartNormalizer, onToggleNormalizer)
+                            AuraSmallButton("SKIP SIL", skin, dsp.skipSilence, onToggleSkipSilence)
+                            AuraSmallButton("TAPE-STOP", skin, dsp.tapeStopEffect, onToggleTapeStop)
                         }
                     }
 
@@ -748,7 +748,7 @@ fun WinampEqualizerAndDspRack(
                         CompactKnobSlider("XFADE ${dsp.crossfadeSeconds}s", dsp.crossfadeSeconds.toFloat(), 0f..12f, skin, { onSetCrossfade(it.roundToInt()) }, Modifier.weight(1f))
                         CompactKnobSlider("SPD ${String.format("%.2fx", dsp.speed)}", dsp.speed, 0.5f..2.0f, skin, onSetSpeed, Modifier.weight(1f))
                         CompactKnobSlider("PCH ${String.format("%.2fx", dsp.pitch)}", dsp.pitch, 0.7f..1.5f, skin, onSetPitch, Modifier.weight(1f))
-                        WinampSmallButton("1.0x", skin, active = false, onClick = onResetSpeedPitch)
+                        AuraSmallButton("1.0x", skin, active = false, onClick = onResetSpeedPitch)
                     }
                 }
             }
@@ -761,7 +761,7 @@ private fun CompactKnobSlider(
     label: String,
     value: Float,
     range: ClosedFloatingPointRange<Float>,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onChange: (Float) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -775,7 +775,7 @@ private fun CompactKnobSlider(
             maxLines = 1
         )
         val norm = ((value - range.start) / (range.endInclusive - range.start)).coerceIn(0f, 1f)
-        WinampHorizontalSlider(
+        AuraHorizontalSlider(
             value = norm,
             skin = skin,
             onValueChange = { n -> onChange(range.start + n * (range.endInclusive - range.start)) },
@@ -785,14 +785,14 @@ private fun CompactKnobSlider(
 }
 
 /**
- * Authentic Vertical Winamp Graphic EQ Fader with Green/Yellow/Red track coloring and drag-to-adjust.
+ * Authentic Vertical Aura Player Graphic EQ Fader with Green/Yellow/Red track coloring and drag-to-adjust.
  */
 @Composable
-private fun WinampVerticalFader(
+private fun AuraVerticalFader(
     label: String,
     dbValue: Float,
     enabled: Boolean,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onDbChange: (Float) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -850,7 +850,7 @@ private fun WinampVerticalFader(
                     topLeft = Offset(cx - 2.5f, minOf(midY, thumbY)),
                     size = Size(5f, abs(thumbY - midY))
                 )
-                // Metallic Winamp fader cap
+                // Metallic Aura Player fader cap
                 val cy = thumbY.coerceIn(5f, h - 5f)
                 drawRoundRect(
                     brush = Brush.verticalGradient(listOf(skin.bevelLight, skin.chassisTop, skin.bevelDark)),

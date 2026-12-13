@@ -2,7 +2,7 @@ package com.aura.desktop.audio
 
 import com.aura.desktop.model.DspParams
 import com.aura.desktop.model.ReverbPreset
-import com.aura.desktop.model.Winamp10BandFreqs
+import com.aura.desktop.model.Aura10BandFreqs
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -16,7 +16,7 @@ import kotlin.math.tanh
 /**
  * Pure-Kotlin 64/32-bit Floating-Point Studio Mastering DSP Chain:
  * - Preamp (-12..+12 dB)
- * - 10-Band Classic Winamp Parametric Peaking Biquad Equalizer (31Hz..16kHz)
+ * - 10-Band Classic Aura Player Parametric Peaking Biquad Equalizer (31Hz..16kHz)
  * - Low-Shelf Sub-Bass Boost (80Hz)
  * - Mid/Side 3D Stereo Widener
  * - True Stereo Schroeder/Freeverb Acoustic Reverb (4 Comb + 2 All-Pass per channel)
@@ -161,7 +161,7 @@ class StudioDspChain(private val sampleRate: Float = 44100f) {
         preampLinear = 10.0.pow(newParams.preampDb / 20.0).toFloat()
         for (i in 0 until 10) {
             val gain = if (newParams.eqEnabled) newParams.bandsDb.getOrElse(i) { 0f } else 0f
-            eqBands[i].setPeaking(Winamp10BandFreqs[i], sampleRate, 1.41f, gain)
+            eqBands[i].setPeaking(Aura10BandFreqs[i], sampleRate, 1.41f, gain)
         }
         val bassDb = if (newParams.eqEnabled) newParams.bassBoost.coerceIn(0f, 1f) * 9.5f else 0f
         bassShelf.setLowShelf(85f, sampleRate, bassDb)
@@ -347,7 +347,7 @@ class StudioDspChain(private val sampleRate: Float = 44100f) {
             len = len shl 1
         }
 
-        // Map 512 positive frequency bins logarithmically into 32 crisp Winamp LED bands + falling peak caps
+        // Map 512 positive frequency bins logarithmically into 32 crisp Retro LED bands + falling peak caps
         val bands = FloatArray(32)
         val caps = FloatArray(32)
         val maxBin = fftSize / 2 - 1

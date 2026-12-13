@@ -41,18 +41,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aura.desktop.audio.StudioDspChain
 import com.aura.desktop.model.VisualizerMode
-import com.aura.desktop.model.WinampSkinColors
+import com.aura.desktop.model.AuraSkinColors
 import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Classic 3D beveled metallic Winamp container panel.
+ * Classic 3D beveled metallic Aura Player container panel.
  */
 @Composable
-fun WinampBevelBox(
-    skin: WinampSkinColors,
+fun AuraBevelBox(
+    skin: AuraSkinColors,
     recessed: Boolean = false,
     bgColor: Color = if (recessed) skin.lcdBg else skin.panelBg,
     corner: Dp = 4.dp,
@@ -76,9 +76,9 @@ fun WinampBevelBox(
 }
 
 @Composable
-fun WinampSmallButton(
+fun AuraSmallButton(
     text: String,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     active: Boolean = false,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -115,13 +115,13 @@ fun WinampSmallButton(
 
 /**
  * Real 60 FPS Audio Visualizer Canvas driven directly by StudioDspChain's live Radix-2 FFT & VU meters.
- * Supports 5 modes: Classic Winamp LED Bars, CRT Oscilloscope, Milkdrop Vortex, Aurora Halo, and Analog Dual VU!
+ * Supports 5 modes: Classic Retro LED Bars, CRT Oscilloscope, Plasma Vortex Vortex, Aurora Halo, and Analog Dual VU!
  */
 @Composable
-fun WinampLiveVisualizer(
+fun AuraLiveVisualizer(
     dsp: StudioDspChain,
     mode: VisualizerMode,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     isPlaying: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -134,7 +134,7 @@ fun WinampLiveVisualizer(
         }
     }
 
-    WinampBevelBox(
+    AuraBevelBox(
         skin = skin,
         recessed = true,
         modifier = modifier.clickable(onClick = onClick)
@@ -150,7 +150,7 @@ fun WinampLiveVisualizer(
             val vuR = dsp.latestVuRight
 
             when (mode) {
-                VisualizerMode.WINAMP_BARS -> {
+                VisualizerMode.RETRO_LED -> {
                     val count = 24
                     val slotW = w / count
                     val barW = (slotW - 2f).coerceAtLeast(2f)
@@ -204,7 +204,7 @@ fun WinampLiveVisualizer(
                     drawPath(path, skin.ledText, style = Stroke(2f, cap = StrokeCap.Round))
                 }
 
-                VisualizerMode.MILKDROP_VORTEX -> {
+                VisualizerMode.PLASMA_VORTEX -> {
                     val cx = w / 2f
                     val cy = h / 2f
                     val bass = if (isPlaying) (spec.take(5).average().toFloat()) else 0.12f
@@ -228,7 +228,7 @@ fun WinampLiveVisualizer(
                         center = Offset(cx, cy)
                     )
 
-                    // Kaleidoscopic Milkdrop spiral ribbons
+                    // Kaleidoscopic Plasma Vortex spiral ribbons
                     val petals = 8
                     val rings = 5
                     for (r in 1..rings) {
@@ -319,13 +319,13 @@ fun WinampLiveVisualizer(
 }
 
 /**
- * Interactive Hybrid Winamp + Waveform Seekbar with A-B Loop Brackets.
+ * Interactive Hybrid Aura Player + Waveform Seekbar with A-B Loop Brackets.
  */
 @Composable
-fun WinampWaveformSeekbar(
+fun AuraWaveformSeekbar(
     waveform: List<Float>,
     progress: Float,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     abStartFrac: Float?,
     abEndFrac: Float?,
     onSeekFraction: (Float) -> Unit,
@@ -337,7 +337,7 @@ fun WinampWaveformSeekbar(
         if (waveform.size >= 16) waveform else List(64) { i -> 0.25f + 0.5f * kotlin.math.abs(sin(i * 0.35)).toFloat() }
     }
 
-    WinampBevelBox(
+    AuraBevelBox(
         skin = skin,
         recessed = true,
         modifier = modifier
@@ -390,7 +390,7 @@ fun WinampWaveformSeekbar(
                 )
             }
 
-            // Classic Winamp metallic slider thumb
+            // Classic Aura Player metallic slider thumb
             val tx = (shown * w).coerceIn(6f, w - 6f)
             drawRoundRect(
                 brush = Brush.verticalGradient(listOf(skin.bevelLight, skin.chassisTop, skin.bevelDark)),
@@ -404,18 +404,18 @@ fun WinampWaveformSeekbar(
 }
 
 /**
- * Classic Winamp Horizontal Volume / Balance Slider with Green->Yellow->Red color fill!
+ * Classic Aura Player Horizontal Volume / Balance Slider with Green->Yellow->Red color fill!
  */
 @Composable
-fun WinampHorizontalSlider(
+fun AuraHorizontalSlider(
     value: Float, // 0f..1f
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     isCentered: Boolean = false,
     onValueChange: (Float) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val clamped = value.coerceIn(0f, 1f)
-    WinampBevelBox(
+    AuraBevelBox(
         skin = skin,
         recessed = true,
         modifier = modifier
@@ -462,12 +462,12 @@ fun WinampHorizontalSlider(
 }
 
 /**
- * Classic Scrolling LCD Winamp Marquee Banner.
+ * Classic Scrolling LCD Aura Player Marquee Banner.
  */
 @Composable
-fun WinampMarqueeBanner(
+fun AuraMarqueeBanner(
     text: String,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     modifier: Modifier = Modifier
 ) {
     var scrollOffset by remember(text) { mutableFloatStateOf(0f) }
@@ -488,7 +488,7 @@ fun WinampMarqueeBanner(
         (displayText.substring(idx) + displayText.substring(0, idx)).take(42)
     } else text
 
-    WinampBevelBox(
+    AuraBevelBox(
         skin = skin,
         recessed = true,
         modifier = modifier.height(24.dp).padding(0.dp)

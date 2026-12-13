@@ -8,7 +8,7 @@ import com.aura.desktop.model.DspParams
 import com.aura.desktop.model.RadioStation
 import com.aura.desktop.model.ReverbPreset
 import com.aura.desktop.model.VisualizerMode
-import com.aura.desktop.model.WinampSkinId
+import com.aura.desktop.model.AuraSkinId
 import org.jaudiotagger.audio.AudioFileIO
 import org.jaudiotagger.tag.FieldKey
 import org.json.JSONArray
@@ -20,8 +20,8 @@ import java.util.logging.Level
 import java.util.logging.Logger
 
 data class DesktopPersistedConfig(
-    val skin: WinampSkinId = WinampSkinId.WINAMP_CLASSIC,
-    val visualizerMode: VisualizerMode = VisualizerMode.WINAMP_BARS,
+    val skin: AuraSkinId = AuraSkinId.AURA_RETRO_CLASSIC,
+    val visualizerMode: VisualizerMode = VisualizerMode.RETRO_LED,
     val dsp: DspParams = DspParams(),
     val showDemoTracks: Boolean = true,
     val alwaysOnTop: Boolean = false,
@@ -38,7 +38,7 @@ object DesktopLibraryManager {
 
     private val supportedExt = setOf("mp3", "wav", "flac", "ogg", "aiff", "au")
 
-    val appDataDir: File = File(System.getProperty("user.home"), ".aura-winamp").apply { mkdirs() }
+    val appDataDir: File = File(System.getProperty("user.home"), ".aura-player").apply { mkdirs() }
     private val configFile: File = File(appDataDir, "aura_config.json")
 
     init {
@@ -233,7 +233,7 @@ object DesktopLibraryManager {
 
     fun encodeConfigJson(cfg: DesktopPersistedConfig): String {
         val root = JSONObject().apply {
-            put("app", "AURA_WINAMP_ULTRA")
+            put("app", "AURA_PLAYER_ULTIMATE")
             put("skin", cfg.skin.name)
             put("visualizerMode", cfg.visualizerMode.name)
             put("showDemoTracks", cfg.showDemoTracks)
@@ -331,10 +331,10 @@ object DesktopLibraryManager {
         val pcObj = o.optJSONObject("playCounts")
 
         return DesktopPersistedConfig(
-            skin = runCatching { WinampSkinId.valueOf(o.optString("skin", "WINAMP_CLASSIC")) }
-                .getOrDefault(WinampSkinId.WINAMP_CLASSIC),
-            visualizerMode = runCatching { VisualizerMode.valueOf(o.optString("visualizerMode", "WINAMP_BARS")) }
-                .getOrDefault(VisualizerMode.WINAMP_BARS),
+            skin = runCatching { AuraSkinId.valueOf(o.optString("skin", "AURA_RETRO_CLASSIC")) }
+                .getOrDefault(AuraSkinId.AURA_RETRO_CLASSIC),
+            visualizerMode = runCatching { VisualizerMode.valueOf(o.optString("visualizerMode", "RETRO_LED")) }
+                .getOrDefault(VisualizerMode.RETRO_LED),
             dsp = dsp,
             showDemoTracks = o.optBoolean("showDemoTracks", true),
             alwaysOnTop = o.optBoolean("alwaysOnTop", false),

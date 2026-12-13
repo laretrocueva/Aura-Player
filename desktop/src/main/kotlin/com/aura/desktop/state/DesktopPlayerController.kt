@@ -4,7 +4,7 @@ import com.aura.desktop.audio.DesktopAudioEngine
 import com.aura.desktop.data.DesktopDemoGenerator
 import com.aura.desktop.data.DesktopLibraryManager
 import com.aura.desktop.data.DesktopPersistedConfig
-import com.aura.desktop.model.ClassicWinampPresets
+import com.aura.desktop.model.ClassicAuraPresets
 import com.aura.desktop.model.DefaultDesktopRadios
 import com.aura.desktop.model.DesktopBookmark
 import com.aura.desktop.model.DesktopPlaylist
@@ -16,7 +16,7 @@ import com.aura.desktop.model.RadioStation
 import com.aura.desktop.model.RepeatMode
 import com.aura.desktop.model.ReverbPreset
 import com.aura.desktop.model.VisualizerMode
-import com.aura.desktop.model.WinampSkinId
+import com.aura.desktop.model.AuraSkinId
 import com.aura.desktop.model.formatTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -39,13 +39,13 @@ enum class RightDrawerTab(val label: String) {
 }
 
 data class DesktopUiState(
-    val skin: WinampSkinId = WinampSkinId.WINAMP_CLASSIC,
-    val visualizerMode: VisualizerMode = VisualizerMode.WINAMP_BARS,
+    val skin: AuraSkinId = AuraSkinId.AURA_RETRO_CLASSIC,
+    val visualizerMode: VisualizerMode = VisualizerMode.RETRO_LED,
     val windowShadeMode: Boolean = false,
     val alwaysOnTop: Boolean = false,
     val showEqRack: Boolean = true,
     val showPlaylistDeck: Boolean = true,
-    val showMilkdropModal: Boolean = false,
+    val showVortexModal: Boolean = false,
     val showJumpToFile: Boolean = false,
     val showTimeRemaining: Boolean = false,
     val activeDrawerTab: RightDrawerTab = RightDrawerTab.PLAYLIST,
@@ -363,7 +363,7 @@ class DesktopPlayerController {
     }
 
     fun selectEqPreset(name: String) {
-        val p = ClassicWinampPresets.firstOrNull { it.name == name } ?: return
+        val p = ClassicAuraPresets.firstOrNull { it.name == name } ?: return
         updateDsp { it.copy(eqEnabled = true, activePreset = p.name, preampDb = p.preampDb, bandsDb = p.bandsDb) }
     }
 
@@ -528,7 +528,7 @@ class DesktopPlayerController {
     }
 
     fun exportM3u8(file: File) {
-        DesktopLibraryManager.exportM3u8(file, _uiState.value.tracks, "AURA Winamp Playlist")
+        DesktopLibraryManager.exportM3u8(file, _uiState.value.tracks, "Aura Player Playlist")
         showToast("Playlist M3U8 exportada: ${file.name}")
     }
 
@@ -575,9 +575,9 @@ class DesktopPlayerController {
     }
 
     // --- UI Toggles ---
-    fun setSkin(skin: WinampSkinId) { _uiState.update { it.copy(skin = skin) }; persistConfig() }
+    fun setSkin(skin: AuraSkinId) { _uiState.update { it.copy(skin = skin) }; persistConfig() }
     fun cycleSkin() {
-        val all = WinampSkinId.entries
+        val all = AuraSkinId.entries
         val next = all[(all.indexOf(_uiState.value.skin) + 1) % all.size]
         setSkin(next)
         showToast("Skin: ${next.label}")
@@ -594,7 +594,7 @@ class DesktopPlayerController {
     fun toggleAlwaysOnTop() { _uiState.update { it.copy(alwaysOnTop = !it.alwaysOnTop) }; persistConfig() }
     fun toggleEqRack() = _uiState.update { it.copy(showEqRack = !it.showEqRack) }
     fun togglePlaylistDeck() = _uiState.update { it.copy(showPlaylistDeck = !it.showPlaylistDeck) }
-    fun setShowMilkdrop(show: Boolean) = _uiState.update { it.copy(showMilkdropModal = show) }
+    fun setShowVortex(show: Boolean) = _uiState.update { it.copy(showVortexModal = show) }
     fun setShowJumpToFile(show: Boolean) = _uiState.update { it.copy(showJumpToFile = show) }
     fun toggleTimeRemaining() = _uiState.update { it.copy(showTimeRemaining = !it.showTimeRemaining) }
     fun selectDrawerTab(tab: RightDrawerTab) = _uiState.update { it.copy(activeDrawerTab = tab) }

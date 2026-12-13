@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.aura.desktop"
-version = "2.1.0"
+version = "2.2.0"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
@@ -25,7 +25,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.9.0")
 
-    // Pure-JVM cross-platform audio decoders (Windows, macOS, Linux — zero native DLL pain)
+    // Pure-JVM cross-platform audio decoders (Windows, macOS, Linux)
     implementation("com.googlecode.soundlibs:mp3spi:1.9.5.4")
     implementation("com.googlecode.soundlibs:vorbisspi:1.0.3.3")
     implementation("org.jflac:jflac-codec:1.5.2")
@@ -43,15 +43,15 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb)
-            packageName = "AURA Winamp Ultra"
-            packageVersion = "2.1.0"
-            description = "AURA Desktop — Classic Winamp Meets Aurora Glass OLED Hi-Fi Player"
+            packageName = "Aura Player Ultimate"
+            packageVersion = "2.2.0"
+            description = "Aura Player Ultimate — Retro Modular & Aurora Glass OLED Hi-Fi Audio Player"
             vendor = "laretrocueva"
 
             modules("java.desktop", "java.logging", "java.naming")
 
             windows {
-                menuGroup = "AURA Audio"
+                menuGroup = "Aura Player"
                 shortcut = true
                 dirChooser = true
                 perUserInstall = true
@@ -61,7 +61,7 @@ compose.desktop {
                 bundleID = "com.aura.musicplayer.desktop"
             }
             linux {
-                packageName = "aura-winamp-ultra"
+                packageName = "aura-player-ultimate"
                 menuGroup = "AudioVideo"
                 shortcut = true
             }

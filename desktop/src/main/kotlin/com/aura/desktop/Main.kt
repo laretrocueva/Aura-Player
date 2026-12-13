@@ -38,12 +38,12 @@ import com.aura.desktop.model.skinColorsFor
 import com.aura.desktop.state.DesktopPlayerController
 import com.aura.desktop.ui.DesktopMetadataEditorOverlay
 import com.aura.desktop.ui.JumpToFileOverlay
-import com.aura.desktop.ui.MilkdropShowcaseOverlay
-import com.aura.desktop.ui.WinampEqualizerAndDspRack
-import com.aura.desktop.ui.WinampMainDeck
-import com.aura.desktop.ui.WinampPlaylistAndUltraDeck
-import com.aura.desktop.ui.WinampTitleBar
-import com.aura.desktop.ui.WinampWindowShadeBar
+import com.aura.desktop.ui.VortexShowcaseOverlay
+import com.aura.desktop.ui.AuraEqualizerAndDspRack
+import com.aura.desktop.ui.AuraMainDeck
+import com.aura.desktop.ui.AuraPlaylistAndUltraDeck
+import com.aura.desktop.ui.AuraTitleBar
+import com.aura.desktop.ui.AuraWindowShadeBar
 import java.awt.datatransfer.DataFlavor
 import java.awt.dnd.DnDConstants
 import java.awt.dnd.DropTarget
@@ -84,7 +84,7 @@ fun main() = application {
             exitApplication()
         },
         state = windowState,
-        title = "AURA Winamp Ultra",
+        title = "AURA PLAYER ULTIMATE",
         undecorated = true,
         resizable = true,
         alwaysOnTop = state.alwaysOnTop,
@@ -99,11 +99,11 @@ fun main() = application {
                 if (ev.key == Key.Escape) { controller.setShowJumpToFile(false); return@Window true }
                 return@Window false
             }
-            if (state.showMilkdropModal && ev.key == Key.Escape) {
-                controller.setShowMilkdrop(false)
+            if (state.showVortexModal && ev.key == Key.Escape) {
+                controller.setShowVortex(false)
                 return@Window true
             }
-            // Classic iconic Winamp Keyboard Shortcuts: Z X C V B Space J M S R Arrows!
+            // Classic iconic Aura Player Keyboard Shortcuts: Z X C V B Space J M S R Arrows!
             when (ev.key) {
                 Key.Z -> { controller.prevTrack(); true }
                 Key.X -> { controller.playOrResume(); true }
@@ -112,7 +112,7 @@ fun main() = application {
                 Key.B -> { controller.nextTrack(); true }
                 Key.Spacebar -> { controller.togglePlayPause(); true }
                 Key.J -> { controller.setShowJumpToFile(true); true }
-                Key.M -> { controller.setShowMilkdrop(!state.showMilkdropModal); true }
+                Key.M -> { controller.setShowVortex(!state.showVortexModal); true }
                 Key.S -> { controller.toggleShuffle(); true }
                 Key.R -> { controller.cycleRepeat(); true }
                 Key.DirectionUp -> { controller.adjustVolume(0.05f); true }
@@ -123,7 +123,7 @@ fun main() = application {
             }
         }
     ) {
-        // Native OS Drag-and-Drop for MP3/FLAC/WAV/OGG files and folders straight onto the Winamp window!
+        // Native OS Drag-and-Drop for MP3/FLAC/WAV/OGG files and folders straight onto the Aura Player window!
         DisposableEffect(window) {
             val dt = DropTarget(window, object : DropTargetAdapter() {
                 override fun drop(evt: DropTargetDropEvent) {
@@ -149,9 +149,9 @@ fun main() = application {
                 .border(1.5.dp, skin.bevelLight.copy(alpha = 0.85f))
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
-                // Draggable Iconic Winamp Titlebar
+                // Draggable Iconic Aura Player Titlebar
                 WindowDraggableArea {
-                    WinampTitleBar(
+                    AuraTitleBar(
                         state = state,
                         skin = skin,
                         onCycleSkin = { controller.cycleSkin() },
@@ -166,7 +166,7 @@ fun main() = application {
                 }
 
                 if (state.windowShadeMode) {
-                    WinampWindowShadeBar(
+                    AuraWindowShadeBar(
                         state = state,
                         dsp = controller.engine.dsp,
                         skin = skin,
@@ -177,15 +177,15 @@ fun main() = application {
                         onCycleViz = { controller.cycleVisualizer() }
                     )
                 } else {
-                    WinampMainDeck(
+                    AuraMainDeck(
                         state = state,
                         dsp = controller.engine.dsp,
                         skin = skin,
                         onToggleTimeMode = { controller.toggleTimeRemaining() },
                         onCycleVisualizer = { controller.cycleVisualizer() },
-                        onOpenMilkdrop = {
-                            controller.setVisualizerMode(VisualizerMode.MILKDROP_VORTEX)
-                            controller.setShowMilkdrop(true)
+                        onOpenVortex = {
+                            controller.setVisualizerMode(VisualizerMode.PLASMA_VORTEX)
+                            controller.setShowVortex(true)
                         },
                         onSeekTo = { controller.seekTo(it) },
                         onVolumeChange = { v -> controller.updateDsp { it.copy(volume = v) } },
@@ -208,7 +208,7 @@ fun main() = application {
                     )
 
                     if (state.showEqRack) {
-                        WinampEqualizerAndDspRack(
+                        AuraEqualizerAndDspRack(
                             state = state,
                             skin = skin,
                             onToggleEq = { controller.updateDsp { it.copy(eqEnabled = !it.eqEnabled) } },
@@ -231,7 +231,7 @@ fun main() = application {
                     }
 
                     if (state.showPlaylistDeck) {
-                        WinampPlaylistAndUltraDeck(
+                        AuraPlaylistAndUltraDeck(
                             state = state,
                             skin = skin,
                             onSelectTab = { controller.selectDrawerTab(it) },
@@ -257,7 +257,7 @@ fun main() = application {
                             onSetSleepMinutes = { controller.setSleepTimerMinutes(it) },
                             onSetSleepTracks = { controller.setSleepTimerTracks(it) },
                             onSelectSkin = { controller.setSkin(it) },
-                            onExportBackup = { pickSaveFile("AURA_Winamp_Backup.json")?.let { controller.exportBackupJson(it) } },
+                            onExportBackup = { pickSaveFile("Aura_Player_Backup.json")?.let { controller.exportBackupJson(it) } },
                             onImportBackup = { pickSingleFile("Backup JSON", "json")?.let { controller.importBackupJson(it) } },
                             modifier = Modifier.weight(1f)
                         )
@@ -265,7 +265,7 @@ fun main() = application {
                 }
             }
 
-            // Overlays: Jump-to-File (J), Milkdrop Showcase (M), ID3 Metadata Editor
+            // Overlays: Jump-to-File (J), Plasma Vortex Showcase (M), ID3 Metadata Editor
             if (state.showJumpToFile) {
                 JumpToFileOverlay(
                     tracks = state.tracks,
@@ -278,13 +278,13 @@ fun main() = application {
                 )
             }
 
-            if (state.showMilkdropModal) {
-                MilkdropShowcaseOverlay(
+            if (state.showVortexModal) {
+                VortexShowcaseOverlay(
                     state = state,
                     dsp = controller.engine.dsp,
                     skin = skin,
                     onSelectMode = { controller.setVisualizerMode(it) },
-                    onDismiss = { controller.setShowMilkdrop(false) }
+                    onDismiss = { controller.setShowVortex(false) }
                 )
             }
 

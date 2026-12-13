@@ -28,16 +28,16 @@ object DesktopDemoGenerator {
         Spec(
             id = "demo_neon_horizon",
             file = "aura_desk_v${VER}_neon_horizon.wav",
-            title = "Neon Horizon (Winamp Mix)",
+            title = "Neon Horizon (Studio Mix)",
             artist = "Aurora Synth Collective",
             album = "OLED Sessions",
             durationSec = 32,
             style = 0,
             lyrics = """
-                [00:00.50]Luces de neón en el chasis Winamp
+                [00:00.50]Luces de neón en el chasis Aura
                 [00:04.20]Diez bandas de EQ vibrando en tiempo real
                 [00:08.00]Siente el pulso del espectro LED verde
-                [00:12.00]Cambia de skin o abre Milkdrop ahora
+                [00:12.00]Cambia de skin o abre Plasma Vortex ahora
                 [00:16.00]Pulsa J para saltar a cualquier pista
                 [00:20.00]Graves profundos, pura claridad Hi-Fi
                 [00:24.00]Prueba el efecto Slowed + Reverb en vivo

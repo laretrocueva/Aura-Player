@@ -57,23 +57,23 @@ import com.aura.desktop.model.DesktopBookmark
 import com.aura.desktop.model.DesktopTrack
 import com.aura.desktop.model.RadioStation
 import com.aura.desktop.model.VisualizerMode
-import com.aura.desktop.model.WinampSkinColors
-import com.aura.desktop.model.WinampSkinId
+import com.aura.desktop.model.AuraSkinColors
+import com.aura.desktop.model.AuraSkinId
 import com.aura.desktop.model.formatTime
 import com.aura.desktop.state.DesktopUiState
 import com.aura.desktop.state.RightDrawerTab
 
 /**
- * Iconic Winamp Modular Bottom Deck featuring 4 switchable tabs:
- * - PLAYLIST (Winamp classic monospace tracklist with reorder, sort, search, M3U8, Drag-and-Drop)
+ * Iconic Aura Player Modular Bottom Deck featuring 4 switchable tabs:
+ * - PLAYLIST (Aura Player classic monospace tracklist with reorder, sort, search, M3U8, Drag-and-Drop)
  * - LETRAS (Interactive Synced .LRC Lyrics viewer & editor)
  * - RADIO (Live Hi-Fi Internet Radio + Custom URL Streams)
- * - ULTRA (AURA Wrapped Stats, Bookmarks, Duplicates, Sleep Timer, Skins, Backup JSON & Winamp Hotkeys)
+ * - ULTRA (AURA Wrapped Stats, Bookmarks, Duplicates, Sleep Timer, Skins, Backup JSON & Aura Player Hotkeys)
  */
 @Composable
-fun WinampPlaylistAndUltraDeck(
+fun AuraPlaylistAndUltraDeck(
     state: DesktopUiState,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onSelectTab: (RightDrawerTab) -> Unit,
     onSearchChange: (String) -> Unit,
     onPlayTrack: (DesktopTrack) -> Unit,
@@ -96,12 +96,12 @@ fun WinampPlaylistAndUltraDeck(
     onDeleteBookmark: (String) -> Unit,
     onSetSleepMinutes: (Int?) -> Unit,
     onSetSleepTracks: (Int) -> Unit,
-    onSelectSkin: (WinampSkinId) -> Unit,
+    onSelectSkin: (AuraSkinId) -> Unit,
     onExportBackup: () -> Unit,
     onImportBackup: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    WinampBevelBox(
+    AuraBevelBox(
         skin = skin,
         bgColor = skin.chassisBg,
         modifier = modifier.fillMaxWidth().padding(6.dp)
@@ -115,7 +115,7 @@ fun WinampPlaylistAndUltraDeck(
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     RightDrawerTab.entries.forEach { tab ->
-                        WinampSmallButton(
+                        AuraSmallButton(
                             text = tab.label,
                             skin = skin,
                             active = state.activeDrawerTab == tab,
@@ -192,7 +192,7 @@ fun WinampPlaylistAndUltraDeck(
 @Composable
 private fun PlaylistTabBody(
     state: DesktopUiState,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onSearchChange: (String) -> Unit,
     onPlayTrack: (DesktopTrack) -> Unit,
     onMoveTrack: (Int, Int) -> Unit,
@@ -222,7 +222,7 @@ private fun PlaylistTabBody(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            WinampBevelBox(skin = skin, recessed = true, modifier = Modifier.weight(1f).height(24.dp)) {
+            AuraBevelBox(skin = skin, recessed = true, modifier = Modifier.weight(1f).height(24.dp)) {
                 Box(modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp), contentAlignment = Alignment.CenterStart) {
                     if (state.searchQuery.isEmpty()) {
                         Text(
@@ -242,16 +242,16 @@ private fun PlaylistTabBody(
                     )
                 }
             }
-            WinampSmallButton("+ ARCHIVO", skin, false, onOpenFiles)
-            WinampSmallButton("+ CARPETA", skin, false, onOpenFolder)
-            WinampSmallButton("A-Z", skin, false, onSortByTitle)
-            WinampSmallButton("IMP M3U8", skin, false, onImportM3u8)
-            WinampSmallButton("EXP M3U8", skin, false, onExportM3u8)
-            WinampSmallButton("DEMOS", skin, state.showDemoTracks, onToggleDemoTracks)
+            AuraSmallButton("+ ARCHIVO", skin, false, onOpenFiles)
+            AuraSmallButton("+ CARPETA", skin, false, onOpenFolder)
+            AuraSmallButton("A-Z", skin, false, onSortByTitle)
+            AuraSmallButton("IMP M3U8", skin, false, onImportM3u8)
+            AuraSmallButton("EXP M3U8", skin, false, onExportM3u8)
+            AuraSmallButton("DEMOS", skin, state.showDemoTracks, onToggleDemoTracks)
         }
 
-        // Classic Dark Recessed Winamp Tracklist
-        WinampBevelBox(skin = skin, recessed = true, modifier = Modifier.fillMaxWidth().weight(1f)) {
+        // Classic Dark Recessed Aura Player Tracklist
+        AuraBevelBox(skin = skin, recessed = true, modifier = Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(modifier = Modifier.fillMaxSize().padding(4.dp)) {
                 itemsIndexed(filtered, key = { _, pair -> pair.second.id }) { _, (origIdx, track) ->
                     val isCur = state.currentTrack?.id == track.id
@@ -336,7 +336,7 @@ private fun PlaylistTabBody(
 @Composable
 private fun LyricsTabBody(
     state: DesktopUiState,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onSeekTo: (Long) -> Unit,
     onEditCurrent: () -> Unit,
     modifier: Modifier = Modifier
@@ -349,7 +349,7 @@ private fun LyricsTabBody(
         if (lyrics.isNotEmpty()) listState.animateScrollToItem((activeIdx - 1).coerceAtLeast(0))
     }
 
-    WinampBevelBox(skin = skin, recessed = true, modifier = modifier.fillMaxSize()) {
+    AuraBevelBox(skin = skin, recessed = true, modifier = modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize().padding(10.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -362,7 +362,7 @@ private fun LyricsTabBody(
                     fontSize = 10.sp,
                     color = skin.textSecondary
                 )
-                WinampSmallButton("EDITAR LETRAS / ID3", skin, false, onEditCurrent)
+                AuraSmallButton("EDITAR LETRAS / ID3", skin, false, onEditCurrent)
             }
             Spacer(Modifier.height(8.dp))
             if (lyrics.isEmpty()) {
@@ -403,7 +403,7 @@ private fun LyricsTabBody(
 @Composable
 private fun RadioTabBody(
     state: DesktopUiState,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onPlayRadio: (RadioStation) -> Unit,
     onAddRadio: (String, String, String) -> Unit,
     onDeleteRadio: (String) -> Unit,
@@ -420,16 +420,16 @@ private fun RadioTabBody(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            WinampInputBox(rName, { rName = it }, "Nombre emisora...", skin, Modifier.weight(0.9f))
-            WinampInputBox(rUrl, { rUrl = it }, "https://stream-url.mp3", skin, Modifier.weight(1.4f))
-            WinampInputBox(rGenre, { rGenre = it }, "Género", skin, Modifier.weight(0.6f))
-            WinampSmallButton("+ AÑADIR", skin, active = true, onClick = {
+            AuraInputBox(rName, { rName = it }, "Nombre emisora...", skin, Modifier.weight(0.9f))
+            AuraInputBox(rUrl, { rUrl = it }, "https://stream-url.mp3", skin, Modifier.weight(1.4f))
+            AuraInputBox(rGenre, { rGenre = it }, "Género", skin, Modifier.weight(0.6f))
+            AuraSmallButton("+ AÑADIR", skin, active = true, onClick = {
                 onAddRadio(rName, rUrl, rGenre)
                 rName = ""; rUrl = "https://"
             })
         }
 
-        WinampBevelBox(skin = skin, recessed = true, modifier = Modifier.fillMaxWidth().weight(1f)) {
+        AuraBevelBox(skin = skin, recessed = true, modifier = Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(modifier = Modifier.fillMaxSize().padding(6.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 itemsIndexed(state.allRadios) { _, st ->
                     val playing = state.currentTrack?.id == st.id && state.isPlaying
@@ -483,13 +483,13 @@ private fun RadioTabBody(
 @Composable
 private fun UltraTabBody(
     state: DesktopUiState,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onAddBookmark: () -> Unit,
     onJumpBookmark: (DesktopBookmark) -> Unit,
     onDeleteBookmark: (String) -> Unit,
     onSetSleepMinutes: (Int?) -> Unit,
     onSetSleepTracks: (Int) -> Unit,
-    onSelectSkin: (WinampSkinId) -> Unit,
+    onSelectSkin: (AuraSkinId) -> Unit,
     onExportBackup: () -> Unit,
     onImportBackup: () -> Unit,
     onPlayTrack: (DesktopTrack) -> Unit,
@@ -500,7 +500,7 @@ private fun UltraTabBody(
     val losslessCount = state.tracks.count { it.formatBadge in setOf("FLAC", "WAV") }
     val topTrack = state.tracks.maxByOrNull { state.playCounts[it.id] ?: 0 }?.takeIf { (state.playCounts[it.id] ?: 0) > 0 }
 
-    WinampBevelBox(skin = skin, recessed = true, modifier = modifier.fillMaxSize()) {
+    AuraBevelBox(skin = skin, recessed = true, modifier = modifier.fillMaxSize()) {
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -508,8 +508,8 @@ private fun UltraTabBody(
             // 1. Skins Switcher
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("SKINS:", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 10.sp, color = skin.textSecondary)
-                WinampSkinId.entries.forEach { sid ->
-                    WinampSmallButton(sid.label, skin, active = state.skin == sid, onClick = { onSelectSkin(sid) })
+                AuraSkinId.entries.forEach { sid ->
+                    AuraSmallButton(sid.label, skin, active = state.skin == sid, onClick = { onSelectSkin(sid) })
                 }
             }
 
@@ -536,16 +536,16 @@ private fun UltraTabBody(
                     else -> "SLEEP TIMER:"
                 }
                 Text(sleepTxt, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 10.sp, color = skin.accentSecondary)
-                WinampSmallButton("OFF", skin, false, onClick = { onSetSleepMinutes(null) })
-                listOf(10, 20, 30, 60).forEach { m -> WinampSmallButton("${m}m", skin, false, onClick = { onSetSleepMinutes(m) }) }
-                listOf(1, 3, 5).forEach { n -> WinampSmallButton("Tras $n", skin, state.sleepTimerTracksLeft == n, onClick = { onSetSleepTracks(n) }) }
+                AuraSmallButton("OFF", skin, false, onClick = { onSetSleepMinutes(null) })
+                listOf(10, 20, 30, 60).forEach { m -> AuraSmallButton("${m}m", skin, false, onClick = { onSetSleepMinutes(m) }) }
+                listOf(1, 3, 5).forEach { n -> AuraSmallButton("Tras $n", skin, state.sleepTimerTracksLeft == n, onClick = { onSetSleepTracks(n) }) }
             }
 
             // 4. Bookmarks + Backup + Duplicates
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                WinampSmallButton("+ GUARDAR MARCADOR", skin, active = true, onClick = onAddBookmark)
-                WinampSmallButton("EXPORTAR BACKUP JSON", skin, false, onExportBackup)
-                WinampSmallButton("RESTAURAR JSON", skin, false, onImportBackup)
+                AuraSmallButton("+ GUARDAR MARCADOR", skin, active = true, onClick = onAddBookmark)
+                AuraSmallButton("EXPORTAR BACKUP JSON", skin, false, onExportBackup)
+                AuraSmallButton("RESTAURAR JSON", skin, false, onImportBackup)
                 Text(
                     text = "Duplicados: ${duplicates.size} grupos",
                     fontFamily = FontFamily.Monospace,
@@ -584,9 +584,9 @@ private fun UltraTabBody(
                 }
             }
 
-            // 5. Classic Winamp Hotkeys Cheatsheet
+            // 5. Classic Aura Player Hotkeys Cheatsheet
             Text(
-                text = "ATAJOS WINAMP:  Z=Anterior | X=Play | C=Pausa | V=Stop | B=Siguiente | Space=Play/Pausa | J=Jump to File | M=Milkdrop | S=Shuffle | R=Repeat | ↑↓=Vol | ←→=±5s",
+                text = "ATAJOS TECLADO:  Z=Anterior | X=Play | C=Pausa | V=Stop | B=Siguiente | Space=Play/Pausa | J=Jump to File | M=Plasma Vortex | S=Shuffle | R=Repeat | ↑↓=Vol | ←→=±5s",
                 fontFamily = FontFamily.Monospace,
                 fontSize = 9.sp,
                 color = skin.textSecondary
@@ -596,14 +596,14 @@ private fun UltraTabBody(
 }
 
 @Composable
-fun WinampInputBox(
+fun AuraInputBox(
     value: String,
     onValueChange: (String) -> Unit,
     placeholder: String,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     modifier: Modifier = Modifier
 ) {
-    WinampBevelBox(skin = skin, recessed = true, modifier = modifier.height(24.dp)) {
+    AuraBevelBox(skin = skin, recessed = true, modifier = modifier.height(24.dp)) {
         Box(modifier = Modifier.fillMaxSize().padding(horizontal = 7.dp), contentAlignment = Alignment.CenterStart) {
             if (value.isEmpty()) {
                 Text(placeholder, fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = skin.textSecondary.copy(alpha = 0.6f))
@@ -621,12 +621,12 @@ fun WinampInputBox(
 }
 
 /**
- * Iconic Winamp "J" Jump-to-File Instant Fuzzy Search Overlay!
+ * Iconic Aura Player "J" Jump-to-File Instant Fuzzy Search Overlay!
  */
 @Composable
 fun JumpToFileOverlay(
     tracks: List<DesktopTrack>,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onSelect: (DesktopTrack) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -641,7 +641,7 @@ fun JumpToFileOverlay(
         modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.72f)).clickable(onClick = onDismiss),
         contentAlignment = Alignment.Center
     ) {
-        WinampBevelBox(
+        AuraBevelBox(
             skin = skin,
             bgColor = skin.chassisBg,
             modifier = Modifier.width(480.dp).height(330.dp).clickable(enabled = false) {}
@@ -649,10 +649,10 @@ fun JumpToFileOverlay(
             Column(modifier = Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text("JUMP TO FILE (ATAJO J)", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = skin.accentPrimary)
-                    WinampSmallButton("ESC", skin, false, onDismiss)
+                    AuraSmallButton("ESC", skin, false, onDismiss)
                 }
-                WinampInputBox(query, { query = it }, "Escribe título, artista o álbum...", skin, Modifier.fillMaxWidth())
-                WinampBevelBox(skin = skin, recessed = true, modifier = Modifier.fillMaxWidth().weight(1f)) {
+                AuraInputBox(query, { query = it }, "Escribe título, artista o álbum...", skin, Modifier.fillMaxWidth())
+                AuraBevelBox(skin = skin, recessed = true, modifier = Modifier.fillMaxWidth().weight(1f)) {
                     LazyColumn(modifier = Modifier.fillMaxSize().padding(4.dp)) {
                         itemsIndexed(matches) { idx, t ->
                             Row(
@@ -671,13 +671,13 @@ fun JumpToFileOverlay(
 }
 
 /**
- * Large Milkdrop / Visualizer Showcase Overlay (Shortcut: M or MILK button!).
+ * Large Plasma Vortex / Visualizer Showcase Overlay (Shortcut: M or MILK button!).
  */
 @Composable
-fun MilkdropShowcaseOverlay(
+fun VortexShowcaseOverlay(
     state: DesktopUiState,
     dsp: StudioDspChain,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onSelectMode: (VisualizerMode) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -688,12 +688,12 @@ fun MilkdropShowcaseOverlay(
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                     VisualizerMode.entries.forEach { m ->
-                        WinampSmallButton(m.label, skin, active = state.visualizerMode == m, onClick = { onSelectMode(m) })
+                        AuraSmallButton(m.label, skin, active = state.visualizerMode == m, onClick = { onSelectMode(m) })
                     }
                 }
-                WinampSmallButton("CERRAR (ESC)", skin, active = true, onClick = onDismiss)
+                AuraSmallButton("CERRAR (ESC)", skin, active = true, onClick = onDismiss)
             }
-            WinampLiveVisualizer(
+            AuraLiveVisualizer(
                 dsp = dsp,
                 mode = state.visualizerMode,
                 skin = skin,
@@ -705,7 +705,7 @@ fun MilkdropShowcaseOverlay(
                 modifier = Modifier.fillMaxWidth().weight(1f)
             )
             Text(
-                text = "♫ ${state.currentTrack?.displayTitle ?: "AURA Winamp Ultra"}  •  ${formatTime(state.positionMs)} / ${formatTime(state.durationMs)}",
+                text = "♫ ${state.currentTrack?.displayTitle ?: "AURA PLAYER ULTIMATE"}  •  ${formatTime(state.positionMs)} / ${formatTime(state.durationMs)}",
                 fontFamily = FontFamily.Monospace,
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp,
@@ -721,7 +721,7 @@ fun MilkdropShowcaseOverlay(
 @Composable
 fun DesktopMetadataEditorOverlay(
     track: DesktopTrack,
-    skin: WinampSkinColors,
+    skin: AuraSkinColors,
     onDismiss: () -> Unit,
     onSave: (title: String, artist: String, album: String, genre: String, lyrics: String) -> Unit
 ) {
@@ -735,18 +735,18 @@ fun DesktopMetadataEditorOverlay(
         modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.75f)).clickable(onClick = onDismiss),
         contentAlignment = Alignment.Center
     ) {
-        WinampBevelBox(
+        AuraBevelBox(
             skin = skin,
             bgColor = skin.chassisBg,
             modifier = Modifier.width(500.dp).clickable(enabled = false) {}
         ) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("EDITOR REAL ID3 / FLAC / OGG + LETRAS .LRC", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = skin.accentPrimary)
-                WinampInputBox(title, { title = it }, "Título", skin, Modifier.fillMaxWidth())
-                WinampInputBox(artist, { artist = it }, "Artista", skin, Modifier.fillMaxWidth())
-                WinampInputBox(album, { album = it }, "Álbum", skin, Modifier.fillMaxWidth())
-                WinampInputBox(genre, { genre = it }, "Género", skin, Modifier.fillMaxWidth())
-                WinampBevelBox(skin = skin, recessed = true, modifier = Modifier.fillMaxWidth().height(110.dp)) {
+                AuraInputBox(title, { title = it }, "Título", skin, Modifier.fillMaxWidth())
+                AuraInputBox(artist, { artist = it }, "Artista", skin, Modifier.fillMaxWidth())
+                AuraInputBox(album, { album = it }, "Álbum", skin, Modifier.fillMaxWidth())
+                AuraInputBox(genre, { genre = it }, "Género", skin, Modifier.fillMaxWidth())
+                AuraBevelBox(skin = skin, recessed = true, modifier = Modifier.fillMaxWidth().height(110.dp)) {
                     BasicTextField(
                         value = lyrics,
                         onValueChange = { lyrics = it },
@@ -756,9 +756,9 @@ fun DesktopMetadataEditorOverlay(
                     )
                 }
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    WinampSmallButton("CANCELAR", skin, false, onDismiss)
+                    AuraSmallButton("CANCELAR", skin, false, onDismiss)
                     Spacer(Modifier.width(8.dp))
-                    WinampSmallButton("GUARDAR EN DISCO", skin, true, onClick = {
+                    AuraSmallButton("GUARDAR EN DISCO", skin, true, onClick = {
                         onSave(title, artist, album, genre, lyrics)
                     })
                 }

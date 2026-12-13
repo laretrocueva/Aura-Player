@@ -1,6 +1,6 @@
 <div align="center">
 
-# AURA — Aurora Glass OLED & Winamp Ultra Hi-Fi Player
+# Aura Player Ultimate — Retro Modular & Aurora Glass OLED Hi-Fi Player
 
 **Reproductor nativo Hi-Fi multiplataforma para Android, Windows, macOS y Linux — 100 % privado, sin anuncios y sin suscripciones.**
 
@@ -19,17 +19,17 @@
 
 ## Dos ediciones en un mismo repositorio
 
-### 1. AURA Winamp Ultra Desktop (`:desktop` — Windows, macOS y Linux)
-Diseñado con el espíritu icónico de **Winamp 2.91 Classic** potenciado con un motor DSP flotante moderno y 4 skins instantáneos (*Winamp 2.91 Classic*, *Aurora Glass OLED*, *Hi-Fi Amber VFD* y *Stealth Studio*):
+### 1. Aura Player Ultimate Desktop (`:desktop` — Windows, macOS y Linux)
+Estética retro modular de consola Hi-Fi clásica potenciada con un motor DSP flotante moderno y 4 skins instantáneos (*Aura Retro Classic*, *Aurora Glass OLED*, *Hi-Fi Amber VFD* y *Stealth Studio*):
 
 - **Formatos nativos sin plugins externos**: MP3, FLAC, WAV, OGG, AIFF y **Radio Online (Icecast / MP3 Streams)**.
-- **Ecualizador gráfico paramétrico de 10 bandas (`31 Hz`–`16 kHz`) + Preamp (`±12 dB`)** con curva spline y 8 presets clásicos.
+- **Ecualizador gráfico paramétrico de 10 bandas (`31 Hz`–`16 kHz`) + Preamp (`±12 dB`)** con curva spline y 8 presets curados.
 - **Mastering Studio DSP en tiempo real**: Reverb Schroeder/Freeverb (*Habitación, Sala, Concierto, Catedral*), **`✦ SLOWED+REVERB`** en 1 clic, Bass Boost, 3D Stereo Widener (Mid/Side), Normalizador, Balance L/R, Mono, Skip Silence, Crossfade Dual-Stream (`0–12 s`), Velocidad/Pitch independientes y **efecto Tape-Stop (frenado de vinilo)**.
-- **Visualizador Real FFT a 60 FPS (5 modos)**: **Winamp LED**, **Osciloscopio CRT**, **Milkdrop Vortex** (incluye vista grande con tecla `M`), **Aurora Halo** y **VU Analógico Doble**.
-- **Atajos clásicos de Winamp**: `Z` (Anterior), `X` (Play), `C` (Pausa), `V` (Stop), `B` (Siguiente), `Espacio`, **`J` (Jump to File)**, `M` (Milkdrop), `S` (Shuffle), `R` (Repeat), `↑/↓` (Volumen), `←/→` (±5 s).
+- **Visualizador Real FFT a 60 FPS (5 modos)**: **Retro LED**, **Osciloscopio CRT**, **Plasma Vortex** (incluye vista grande con tecla `M`), **Aurora Halo** y **VU Analógico Doble**.
+- **Atajos de teclado rápidos**: `Z` (Anterior), `X` (Play), `C` (Pausa), `V` (Stop), `B` (Siguiente), `Espacio`, **`J` (Jump to File)**, `M` (Plasma Vortex), `S` (Shuffle), `R` (Repeat), `↑/↓` (Volumen), `←/→` (±5 s).
 - **Productividad y herramientas**: **WindowShade** (barra compacta), **Always-on-Top**, **Drag & Drop** de archivos y carpetas, letras `.lrc` clicables, editor real de etiquetas **ID3/FLAC/OGG en disco**, recortador WAV A-B, marcadores, detector de duplicados, **AURA Wrapped**, Sleep Timer, `.M3U8` y Backup `.JSON`.
 
-### 2. AURA Mobile (`:app` — Android 8.0 – 15)
+### 2. Aura Player Mobile (`:app` — Android 8.0 – 15)
 Reproductor nativo Jetpack Compose + Media3 ExoPlayer/HLS con estética **Aurora Glass OLED (`#000000`)**, paleta dinámica por carátula, reproducción con pantalla bloqueada (`MediaSessionService` + `WAKE_MODE_NETWORK`), Auto-EQ por dispositivo (Bluetooth/Cable/Altavoz), Reverb, visualizador FFT real, Modo Conducción OLED, Agitar para saltar y Widget de escritorio Android.
 
 ---
@@ -42,7 +42,7 @@ Requisitos: **JDK 17** (y **Android SDK API 35** para el módulo `:app`).
 git clone https://github.com/laretrocueva/Aura-Player.git
 cd Aura-Player
 
-# Ejecutar AURA Winamp Ultra Desktop en Windows / macOS / Linux
+# Ejecutar Aura Player Ultimate Desktop en Windows / macOS / Linux
 ./gradlew :desktop:run
 
 # Generar instalador nativo para tu sistema operativo actual (.exe/.msi, .dmg o .deb)

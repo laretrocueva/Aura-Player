@@ -398,7 +398,7 @@ class DesktopAudioEngine {
                 conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
                     connectTimeout = 8000
                     readTimeout = 10000
-                    setRequestProperty("User-Agent", "AURA-Winamp-Ultra/2.1")
+                    setRequestProperty("User-Agent", "Aura-Player-Ultimate/2.2")
                     instanceFollowRedirects = true
                 }
                 val stream = BufferedInputStream(conn.inputStream, 32768)

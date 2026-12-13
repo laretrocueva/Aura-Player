@@ -50,7 +50,7 @@ data class RadioStation(
 
 val DefaultDesktopRadios = listOf(
     RadioStation("rad_groove", "Groove Salad (SomaFM)", "Ambient & Downtempo Beats", "https://ice1.somafm.com/groovesalad-128-mp3", "Chillout"),
-    RadioStation("rad_vapor", "Vaporwaves (SomaFM)", "Synthwave & Retro Winamp Vibes", "https://ice1.somafm.com/vaporwaves-128-mp3", "Synthwave"),
+    RadioStation("rad_vapor", "Vaporwaves (SomaFM)", "Synthwave & Retro Synth Vibes", "https://ice1.somafm.com/vaporwaves-128-mp3", "Synthwave"),
     RadioStation("rad_defcon", "DEF CON Radio", "Electronic & Coding Focus", "https://ice1.somafm.com/defcon-128-mp3", "Electronic"),
     RadioStation("rad_lush", "Lush Vocal Chill", "Mellow Electronica & Vocals", "https://ice1.somafm.com/lush-128-mp3", "Ambient")
 )
@@ -95,9 +95,9 @@ object LrcParser {
 enum class RepeatMode { OFF, ALL, ONE }
 
 enum class VisualizerMode(val label: String) {
-    WINAMP_BARS("Winamp LED"),
+    RETRO_LED("Retro LED"),
     OSCILLOSCOPE("Osciloscopio"),
-    MILKDROP_VORTEX("Milkdrop"),
+    PLASMA_VORTEX("Plasma Vortex"),
     AURORA_HALO("Aurora Halo"),
     ANALOG_VU("VU Analógico")
 }
@@ -110,14 +110,14 @@ enum class ReverbPreset(val label: String, val wetMix: Float, val roomSize: Floa
     CATHEDRAL("Catedral", 0.62f, 0.94f)
 }
 
-enum class WinampSkinId(val label: String) {
-    WINAMP_CLASSIC("Winamp 2.91 Classic"),
+enum class AuraSkinId(val label: String) {
+    AURA_RETRO_CLASSIC("Aura Retro Classic"),
     AURORA_GLASS("Aurora Glass OLED"),
     CYBER_AMBER("Hi-Fi Amber VFD"),
     STEALTH_STUDIO("Stealth Studio")
 }
 
-data class WinampSkinColors(
+data class AuraSkinColors(
     val chassisBg: Color,
     val chassisTop: Color,
     val panelBg: Color,
@@ -134,15 +134,15 @@ data class WinampSkinColors(
     val playlistSelectedBg: Color
 )
 
-fun skinColorsFor(id: WinampSkinId): WinampSkinColors = when (id) {
-    WinampSkinId.WINAMP_CLASSIC -> WinampSkinColors(
+fun skinColorsFor(id: AuraSkinId): AuraSkinColors = when (id) {
+    AuraSkinId.AURA_RETRO_CLASSIC -> AuraSkinColors(
         chassisBg = Color(0xFF1F2230),
         chassisTop = Color(0xFF2D3247),
         panelBg = Color(0xFF171A26),
         lcdBg = Color(0xFF06080D),
         bevelLight = Color(0xFF4F5776),
         bevelDark = Color(0xFF0B0D14),
-        accentPrimary = Color(0xFF00E676),    // Iconic Winamp matrix green
+        accentPrimary = Color(0xFF00E676),    // Iconic Aura Player matrix green
         accentSecondary = Color(0xFFFFD600),  // Classic yellow peak
         accentHot = Color(0xFFFF3D00),        // Classic red clip cap
         ledText = Color(0xFF22FF66),
@@ -151,7 +151,7 @@ fun skinColorsFor(id: WinampSkinId): WinampSkinColors = when (id) {
         textSecondary = Color(0xFF8C97B8),
         playlistSelectedBg = Color(0xFF0B3B8C)
     )
-    WinampSkinId.AURORA_GLASS -> WinampSkinColors(
+    AuraSkinId.AURORA_GLASS -> AuraSkinColors(
         chassisBg = Color(0xFF06070F),
         chassisTop = Color(0xFF12152A),
         panelBg = Color(0xFF0B0D1A),
@@ -167,7 +167,7 @@ fun skinColorsFor(id: WinampSkinId): WinampSkinColors = when (id) {
         textSecondary = Color(0xFF94A3B8),
         playlistSelectedBg = Color(0xFF1F2958)
     )
-    WinampSkinId.CYBER_AMBER -> WinampSkinColors(
+    AuraSkinId.CYBER_AMBER -> AuraSkinColors(
         chassisBg = Color(0xFF1B1714),
         chassisTop = Color(0xFF2B241E),
         panelBg = Color(0xFF13100D),
@@ -183,7 +183,7 @@ fun skinColorsFor(id: WinampSkinId): WinampSkinColors = when (id) {
         textSecondary = Color(0xFFA99680),
         playlistSelectedBg = Color(0xFF4D2E0A)
     )
-    WinampSkinId.STEALTH_STUDIO -> WinampSkinColors(
+    AuraSkinId.STEALTH_STUDIO -> AuraSkinColors(
         chassisBg = Color(0xFF0D0E12),
         chassisTop = Color(0xFF181A22),
         panelBg = Color(0xFF090A0E),
@@ -204,14 +204,14 @@ fun skinColorsFor(id: WinampSkinId): WinampSkinColors = when (id) {
 data class Eq10Preset(
     val name: String,
     val preampDb: Float,
-    // 10 classic Winamp bands: 31, 62, 125, 250, 500, 1k, 2k, 4k, 8k, 16k Hz (-12..+12 dB)
+    // 10 classic Aura Player bands: 31, 62, 125, 250, 500, 1k, 2k, 4k, 8k, 16k Hz (-12..+12 dB)
     val bandsDb: List<Float>
 )
 
-val Winamp10BandFreqs = listOf(31f, 62f, 125f, 250f, 500f, 1000f, 2000f, 4000f, 8000f, 16000f)
-val Winamp10BandLabels = listOf("31", "62", "125", "250", "500", "1K", "2K", "4K", "8K", "16K")
+val Aura10BandFreqs = listOf(31f, 62f, 125f, 250f, 500f, 1000f, 2000f, 4000f, 8000f, 16000f)
+val Aura10BandLabels = listOf("31", "62", "125", "250", "500", "1K", "2K", "4K", "8K", "16K")
 
-val ClassicWinampPresets = listOf(
+val ClassicAuraPresets = listOf(
     Eq10Preset("Flat", 0f, listOf(0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f)),
     Eq10Preset("Full Bass & Treble", 0f, listOf(5.5f, 4.5f, 1.5f, -3.0f, -2.0f, 1.0f, 4.5f, 6.0f, 6.5f, 6.5f)),
     Eq10Preset("Rock", 0f, listOf(4.5f, 3.0f, -2.5f, -4.0f, -1.5f, 2.5f, 5.0f, 6.5f, 6.5f, 6.5f)),
@@ -226,7 +226,7 @@ data class DspParams(
     val eqEnabled: Boolean = true,
     val activePreset: String = "Aurora Hi-Fi",
     val preampDb: Float = 0f,
-    val bandsDb: List<Float> = ClassicWinampPresets[4].bandsDb,
+    val bandsDb: List<Float> = ClassicAuraPresets[4].bandsDb,
     val volume: Float = 0.85f,         // 0..1
     val stereoBalance: Float = 0f,     // -1 (L) .. +1 (R)
     val monoDownmix: Boolean = false,
